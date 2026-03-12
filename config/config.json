@@ -1,0 +1,49 @@
+{
+  "project": {
+    "name": "AI 水果采购决策系统",
+    "version": "1.0.0",
+    "author": "BettaFish Team"
+  },
+  "database": {
+    "type": "sqlite",
+    "path": "database/procurement.db"
+  },
+  "crawler": {
+    "enabled": true,
+    "interval_hours": 6,
+    "keywords": [
+      "苹果 批发价",
+      "香蕉 批发价",
+      "橙子 批发价",
+      "葡萄 批发价",
+      "草莓 批发价",
+      "蓝莓 市场价",
+      "沃柑 批发价",
+      "蜂糖李 批发价"
+    ]
+  },
+  "models": {
+    "price_forecast": {
+      "enabled": true,
+      "periods": 30,
+      "algorithm": "prophet"
+    },
+    "supplier_scoring": {
+      "enabled": true,
+      "weights": {
+        "quantity": 0.4,
+        "quality": 0.4,
+        "price": 0.2
+      }
+    }
+  },
+  "risk": {
+    "price_threshold_high": 50,
+    "price_threshold_low": 5,
+    "quality_threshold": 3.5
+  },
+  "dashboard": {
+    "port": 8501,
+    "theme": "light"
+  }
+}

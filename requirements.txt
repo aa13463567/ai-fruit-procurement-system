@@ -1,0 +1,12 @@
+pandas
+numpy
+scikit-learn
+prophet
+streamlit
+faker
+beautifulsoup4
+requests
+pymysql
+schedule
+matplotlib
+seaborn
